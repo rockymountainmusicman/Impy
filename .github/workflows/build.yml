@@ -84,10 +84,9 @@ jobs:
           if (-not $vst3 -or -not $app) { throw 'The installer left out the plugin or the app' }
           "$($vst3.FullName)`n$($app.FullName)"
 
+          (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
           $run = Start-Process $app.FullName -PassThru
-          Start-Sleep 12
-          (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
-          (New-Object -ComObject WScript.Shell).AppActivate($run.Id) | Out-Null; Start-Sleep 2
+          Start-Sleep 15
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
           $shot = New-Object System.Drawing.Bitmap $area.Width, $area.Height

@@ -15,6 +15,8 @@ code is used, and no original pedal has been measured.
   120 kilohms at full boost, which takes the edge off a guitar's pickups. A guitar recorded straight into an interface missed that;
   this puts it back. It assumes the interface's instrument input was 1 megohm.
 * **Match loudness**: on, the extra level is taken back so you judge the tone. It starts off, so you hear the boost.
+* **Input**: -24 to +12 dB, ahead of the transistor. Turn it down for a cleaner and quieter boost, which suits *Hardwired*, or up to
+  push it harder. At 0, where it starts, everything sounds as it did before 0.1.3. Presets leave it and Output where you set them.
 * **Output**: -36 to +12 dB. It starts at -13 dB, so switching the pedal in is about a 10 dB jump. Turn it up to 0 to send the whole
   boost into the amp or pedal after it. That can be very loud.
 
