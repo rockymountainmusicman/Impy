@@ -49,7 +49,7 @@ jobs:
         run: |
           mkdir -p check
           sudo installer -pkg dist/Impy-Mac.pkg -target /
-          app="/Applications/uFx Audio/Impy.app"; vst3="/Library/Audio/Plug-Ins/VST3/uFx Audio/Impy.vst3"
+          app="/Applications/Umberfield Audio/Impy.app"; vst3="/Library/Audio/Plug-Ins/VST3/Umberfield Audio/Impy.vst3"
           ls -d "$app" "$vst3" "/Library/Audio/Plug-Ins/Components/Impy.component"
 
           "$app/Contents/MacOS/Impy" & pid=$!

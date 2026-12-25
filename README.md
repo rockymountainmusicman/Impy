@@ -1,6 +1,6 @@
 # Impy
 
-A one-knob MOSFET booster, named after impedance. A VST3, Audio Unit (Mac) and standalone app by uFx. Turn the knob and the puck climbs the tower;
+A one-knob MOSFET booster, named after impedance. A VST3, Audio Unit (Mac) and standalone app by Umberfield. Turn the knob and the puck climbs the tower;
 when the transistor runs out of voltage, the bell rings.
 
 It is our own model of the well-known one-transistor booster circuit (a BS170 on 9 volts, two 10M resistors at the gate, 5.1k at the
@@ -30,4 +30,4 @@ ctest --test-dir build -C Release --output-on-failure
 GitHub Actions builds the Windows, Mac and Linux installers on every push. JUCE 8.0.12 is AGPLv3 or commercial; see juce.com. The
 ASIO headers it carries have Steinberg's own terms. Fonts: Old Standard TT and Barlow, SIL Open Font License (texts in `assets`).
 
-The shared uFx Uninstaller's product list here is version 1.0.5, which adds Impy.
+The shared Umberfield Uninstaller's product list here is version 1.0.5, which adds Impy.
