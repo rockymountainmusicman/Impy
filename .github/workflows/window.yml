@@ -1,0 +1,29 @@
+name: Window check
+on:
+  push:
+    branches: [window-check]
+permissions:
+  actions: read
+jobs:
+  look:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51702150991 -R $env:GITHUB_REPOSITORY -n Impy-Windows -D dl
+          Start-Process dl\Impy-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
+          $app = Get-ChildItem $env:ProgramFiles, $env:LOCALAPPDATA -Recurse -File -Filter 'Impy.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
+          $run = Start-Process $app.FullName -PassThru
+          Start-Sleep 15
+          $run.Refresh(); "title '$($run.MainWindowTitle)' exited $($run.HasExited)"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $area = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $shot = New-Object System.Drawing.Bitmap $area.Width, $area.Height
+          [System.Drawing.Graphics]::FromImage($shot).CopyFromScreen(0, 0, 0, 0, $shot.Size)
+          $shot.Save("$pwd\app.png")
+      - uses: actions/upload-artifact@v6
+        with: { name: window, path: app.png }
