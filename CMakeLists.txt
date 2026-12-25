@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(Impy VERSION 0.1.3 LANGUAGES C CXX)
+project(Impy VERSION 0.1.4 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -58,6 +58,10 @@ target_compile_definitions(Impy PUBLIC
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     $<$<PLATFORM_ID:Windows>:JUCE_ASIO=1>)
+
+# the standalone program's own window: maximize button, and a corner grip that stops at the edges of the screen
+target_sources(Impy_Standalone PRIVATE Source/StandaloneApp.cpp)
+target_compile_definitions(Impy_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
 
 target_link_libraries(Impy
     PRIVATE
