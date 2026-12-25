@@ -2,10 +2,10 @@
 #include "dsp/StrikerDsp.h"
 #include <juce_audio_utils/juce_audio_utils.h>
 
-class HighStrikerProcessor : public juce::AudioProcessor
+class ImpyProcessor : public juce::AudioProcessor
 {
 public:
-    HighStrikerProcessor();
+    ImpyProcessor();
     void prepareToPlay (double, int) override;
     void releaseResources() override {}
     void reset() override { engine.reset(); }
@@ -14,7 +14,7 @@ public:
     using AudioProcessor::processBlock;
     juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
-    const juce::String getName() const override { return "High Striker"; }
+    const juce::String getName() const override { return "Impy"; }
     bool acceptsMidi() const override { return false; }
     bool producesMidi() const override { return false; }
     double getTailLengthSeconds() const override { return 0.5; }
@@ -39,5 +39,5 @@ private:
     juce::AudioBuffer<float> dry;
     juce::SmoothedValue<float> wet, out;
     std::atomic<float>*pBoost, *pWire, *pPickup, *pMatch, *pOut, *pBypass;
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HighStrikerProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ImpyProcessor)
 };

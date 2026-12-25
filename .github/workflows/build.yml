@@ -45,7 +45,7 @@ jobs:
 
       - name: Linux package
         if: runner.os == 'Linux'
-        run: bash installer/linux/make-tar.sh build/HighStriker_artefacts/Release HighStriker
+        run: bash installer/linux/make-tar.sh build/Impy_artefacts/Release Impy
 
       - name: Windows installer
         if: runner.os == 'Windows'
@@ -55,20 +55,20 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\uninstaller\windows\uFxUninstaller.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item -Recurse build/HighStriker_artefacts/Release/VST3 dist/VST3
-          Copy-Item -Recurse build/HighStriker_artefacts/Release/Standalone dist/Standalone
-          $version = (Select-String -Path CMakeLists.txt -Pattern '^project\(HighStriker VERSION ([0-9.]+)').Matches[0].Groups[1].Value
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyVersion=$version" installer\HighStriker.iss
+          Copy-Item -Recurse build/Impy_artefacts/Release/VST3 dist/VST3
+          Copy-Item -Recurse build/Impy_artefacts/Release/Standalone dist/Standalone
+          $version = (Select-String -Path CMakeLists.txt -Pattern '^project\(Impy VERSION ([0-9.]+)').Matches[0].Groups[1].Value
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyVersion=$version" installer\Impy.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item installer/Output/HighStriker-Setup.exe dist/
+          Copy-Item installer/Output/Impy-Setup.exe dist/
 
       - uses: actions/upload-artifact@v6
         with:
-          name: HighStriker-${{ matrix.name }}
+          name: Impy-${{ matrix.name }}
           path: |
-            dist/HighStriker-Setup.exe
+            dist/Impy-Setup.exe
             dist/VST3
-            dist/HighStriker-Linux.tar.gz
+            dist/Impy-Linux.tar.gz
 
       # the built installer on a real Windows: install, host the plugin in pluginval, open the app, take its picture
       - name: Check the installed plugin and app
@@ -77,10 +77,10 @@ jobs:
         timeout-minutes: 15
         run: |
           New-Item -ItemType Directory -Force check | Out-Null
-          $setup = Start-Process dist\HighStriker-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
+          $setup = Start-Process dist\Impy-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw "The installer stopped with $($setup.ExitCode)" }
-          $vst3 = Get-ChildItem "$env:CommonProgramFiles\VST3" -Recurse -Directory -Filter 'High Striker.vst3' | Select-Object -First 1
-          $app = Get-ChildItem $env:ProgramFiles, $env:LOCALAPPDATA -Recurse -File -Filter 'High Striker.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          $vst3 = Get-ChildItem "$env:CommonProgramFiles\VST3" -Recurse -Directory -Filter 'Impy.vst3' | Select-Object -First 1
+          $app = Get-ChildItem $env:ProgramFiles, $env:LOCALAPPDATA -Recurse -File -Filter 'Impy.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $vst3 -or -not $app) { throw 'The installer left out the plugin or the app' }
           "$($vst3.FullName)`n$($app.FullName)"
 

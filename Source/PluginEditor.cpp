@@ -71,10 +71,10 @@ void Tower::paint (juce::Graphics& g)
     }
 }
 
-HighStrikerEditor::HighStrikerEditor (HighStrikerProcessor& p) : AudioProcessorEditor (p), tower (p), proc (p)
+ImpyEditor::ImpyEditor (ImpyProcessor& p) : AudioProcessorEditor (p), tower (p), proc (p)
 {
     setLookAndFeel (&lnf); addAndMakeVisible (tower);
-    presets = std::make_unique<ufx::PresetBar> (proc, "High Striker", HighStrikerProcessor::factoryNames(), [this] (int i) { proc.applyFactory (i); }); addAndMakeVisible (*presets);
+    presets = std::make_unique<ufx::PresetBar> (proc, "Impy", ImpyProcessor::factoryNames(), [this] (int i) { proc.applyFactory (i); }); addAndMakeVisible (*presets);
     auto& v = proc.apvts;
     boost.setTitle ("Boost"); boost.setTooltip ("How hard you swing. This is the original's one knob: from no boost to about 37 dB"); addAndMakeVisible (boost);
     boostA = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (v, "boost", boost); boost.setDoubleClickReturnValue (true, 60.0);
@@ -93,9 +93,9 @@ HighStrikerEditor::HighStrikerEditor (HighStrikerProcessor& p) : AudioProcessorE
     setSize (open, juce::roundToInt ((float) open * (float) baseH / (float) baseW));
 }
 
-HighStrikerEditor::~HighStrikerEditor() { setLookAndFeel (nullptr); }
+ImpyEditor::~ImpyEditor() { setLookAndFeel (nullptr); }
 
-void HighStrikerEditor::timerCallback()
+void ImpyEditor::timerCallback()
 {
     const bool hw = wire.getToggleState(); const auto b = striker::bias (hw ? 0.0 : striker::knobOhms (boost.getValue() * 0.01));
     boost.setEnabled (! hw); boost.setAlpha (hw ? 0.35f : 1.0f);
@@ -104,7 +104,7 @@ void HighStrikerEditor::timerCallback()
     if (a != gainText || o != ohmText) { gainText = a; ohmText = o; repaint(); }
 }
 
-void HighStrikerEditor::resized()
+void ImpyEditor::resized()
 {
     scale = (float) getWidth() / (float) baseW; lnf.scale = scale; proc.apvts.state.setProperty ("width", getWidth(), nullptr);
     tower.setBounds (0, px (64), px (300), getHeight() - px (64));
@@ -116,11 +116,11 @@ void HighStrikerEditor::resized()
     outputL.setBounds (px (656), px (462), px (140), px (20)); output.setTextBoxStyle (juce::Slider::TextBoxBelow, false, px (90), px (20)); output.setBounds (px (656), px (482), px (140), px (102));
 }
 
-void HighStrikerEditor::paint (juce::Graphics& g)
+void ImpyEditor::paint (juce::Graphics& g)
 {
     g.fillAll (look::pale); g.setColour (look::mist); g.fillRect (0, 0, getWidth(), px (64)); g.setColour (look::ink);
-    g.setFont (look::serif (38 * scale)); g.drawSingleLineText ("High Striker", px (18), px (43));
-    g.setFont (look::sans (16 * scale)); g.drawSingleLineText ("One-knob booster", px (252), px (43));
+    g.setFont (look::serif (38 * scale)); g.drawSingleLineText ("Impy", px (18), px (43));
+    g.setFont (look::sans (16 * scale)); g.drawSingleLineText ("One-knob booster", px (112), px (43));
     const float w = 1.5f * scale; g.fillRect (0.0f, 64 * scale - w, (float) getWidth(), w); g.fillRect (300 * scale, 64 * scale, w, (float) getHeight()); g.fillRect (300 * scale, 446 * scale, (float) getWidth(), scale);
     const juce::Rectangle<int> area (px (300), 0, px (520), px (30));
     g.setFont (look::serif (27 * scale)); g.drawText ("Boost  " + gainText, area.withY (px (316)), juce::Justification::centred);

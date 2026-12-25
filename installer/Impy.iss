@@ -1,26 +1,26 @@
-; High Striker by uFx Audio: the Windows installer (Inno Setup 6), made by .github/workflows/build.yml. All uFx Audio installers work alike:
+; Impy by uFx Audio: the Windows installer (Inno Setup 6), made by .github/workflows/build.yml. All uFx Audio installers work alike:
 ;   VST3 plugin   C:\Program Files\Common Files\VST3\uFx Audio
-;   app           C:\Program Files\uFx Audio\High Striker, with a Desktop shortcut you can untick
+;   app           C:\Program Files\uFx Audio\Impy, with a Desktop shortcut you can untick
 ; Versions from before the uFx Audio folder are removed first, so no plugin is there twice. Presets and settings are kept.
 #ifndef MyVersion
   #define MyVersion "0.1.0"
 #endif
-#define MyApp "High Striker"
-#define MyVst3 "High Striker.vst3"
-#define MyExe "High Striker.exe"
+#define MyApp "Impy"
+#define MyVst3 "Impy.vst3"
+#define MyExe "Impy.exe"
 
 [Setup]
 AppId={{89F9E50E-F1DF-4CE1-A470-7310FDB3B368}
 AppName={#MyApp}
 AppVersion={#MyVersion}
 AppPublisher=uFx Audio
-DefaultDirName={autopf}\uFx Audio\High Striker
+DefaultDirName={autopf}\uFx Audio\Impy
 DisableDirPage=yes
 UsePreviousAppDir=no
 DisableProgramGroupPage=yes
 SourceDir=..
 OutputDir=installer\Output
-OutputBaseFilename=HighStriker-Setup
+OutputBaseFilename=Impy-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

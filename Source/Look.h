@@ -1,5 +1,5 @@
 #pragma once
-#include <HighStrikerData.h>
+#include <ImpyData.h>
 #include <juce_gui_basics/juce_gui_basics.h>
 
 // Sepia ink on old newsprint. Knobs are shaded with drawn lines.
@@ -7,9 +7,9 @@ namespace look
 {
 const juce::Colour mist { 0xffd9c8a3 }, pale { 0xffebdfc3 }, ink { 0xff2a1d14 }, spark { 0xffa8321c }, brass { 0xffc99a3b }, wood { 0xffb98a5a };
 
-inline juce::Font serif (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (HighStrikerData::OldStandardBold_ttf, HighStrikerData::OldStandardBold_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
-inline juce::Font sans (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (HighStrikerData::BarlowMedium_ttf, HighStrikerData::BarlowMedium_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
-inline juce::Font sansBold (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (HighStrikerData::BarlowSemiBold_ttf, HighStrikerData::BarlowSemiBold_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
+inline juce::Font serif (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (ImpyData::OldStandardBold_ttf, ImpyData::OldStandardBold_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
+inline juce::Font sans (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (ImpyData::BarlowMedium_ttf, ImpyData::BarlowMedium_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
+inline juce::Font sansBold (float h) { static auto t = juce::Typeface::createSystemTypefaceFor (ImpyData::BarlowSemiBold_ttf, ImpyData::BarlowSemiBold_ttfSize); return juce::Font (juce::FontOptions (t).withHeight (h)); }
 
 class Engraved : public juce::LookAndFeel_V4
 {

@@ -7,20 +7,20 @@
 class Tower : public juce::Component, private juce::Timer
 {
 public:
-    explicit Tower (HighStrikerProcessor& p) : proc (p) { setInterceptsMouseClicks (false, false); startTimerHz (30); }
+    explicit Tower (ImpyProcessor& p) : proc (p) { setInterceptsMouseClicks (false, false); startTimerHz (30); }
     void paint (juce::Graphics&) override;
     void pose (float h, float r) { stopTimer(); height = h; ring = r; repaint(); }
 private:
     void timerCallback() override;
-    HighStrikerProcessor& proc;
+    ImpyProcessor& proc;
     float height = 0.0f, fall = 0.0f, ring = 0.0f, phase = 0.0f;
 };
 
-class HighStrikerEditor : public juce::AudioProcessorEditor, private juce::Timer
+class ImpyEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
-    explicit HighStrikerEditor (HighStrikerProcessor&);
-    ~HighStrikerEditor() override;
+    explicit ImpyEditor (ImpyProcessor&);
+    ~ImpyEditor() override;
     void paint (juce::Graphics&) override;
     void resized() override;
     Tower tower;
@@ -29,7 +29,7 @@ private:
     int px (float v) const { return juce::roundToInt (v * scale); }
     static constexpr int baseW = 820, baseH = 600;
     float scale = 1.0f;
-    HighStrikerProcessor& proc;
+    ImpyProcessor& proc;
     look::Engraved lnf;
     std::unique_ptr<ufx::PresetBar> presets;
     juce::Slider boost { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::NoTextBox }, output { juce::Slider::RotaryHorizontalVerticalDrag, juce::Slider::TextBoxBelow };
@@ -41,5 +41,5 @@ private:
     std::unique_ptr<juce::AudioProcessorValueTreeState::ComboBoxAttachment> pickupA;
     juce::String gainText, ohmText;
     juce::TooltipWindow tips { this, 700 };
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (HighStrikerEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (ImpyEditor)
 };

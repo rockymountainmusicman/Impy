@@ -1,5 +1,5 @@
 #pragma once
-// High Striker: a one-transistor MOSFET booster, solved from its circuit. JUCE-free.
+// Impy: a one-transistor MOSFET booster, solved from its circuit. JUCE-free.
 //
 //   +9 V --- Rd 5.1k ---+--- drain --- output (AC coupled)
 //                       |

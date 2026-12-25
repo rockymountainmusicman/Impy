@@ -35,30 +35,30 @@ jobs:
 
       - name: Mac installer
         run: |
-          version=$(sed -nE 's/^project\(HighStriker VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)
-          bash installer/mac/make-pkg.sh build/HighStriker_artefacts/Release HighStriker "High Striker" "$version"
+          version=$(sed -nE 's/^project\(Impy VERSION ([0-9.]+).*/\1/p' CMakeLists.txt)
+          bash installer/mac/make-pkg.sh build/Impy_artefacts/Release Impy "Impy" "$version"
 
       - uses: actions/upload-artifact@v6
         with:
-          name: HighStriker-Mac
-          path: dist/HighStriker-Mac.pkg
+          name: Impy-Mac
+          path: dist/Impy-Mac.pkg
 
       # the built installer on a real Mac: install, host the plugin in pluginval and Apple's auval, open the app, take its picture
       - name: Check the installed plugins and app
         timeout-minutes: 20
         run: |
           mkdir -p check
-          sudo installer -pkg dist/HighStriker-Mac.pkg -target /
-          app="/Applications/uFx Audio/High Striker.app"; vst3="/Library/Audio/Plug-Ins/VST3/uFx Audio/High Striker.vst3"
-          ls -d "$app" "$vst3" "/Library/Audio/Plug-Ins/Components/High Striker.component"
+          sudo installer -pkg dist/Impy-Mac.pkg -target /
+          app="/Applications/uFx Audio/Impy.app"; vst3="/Library/Audio/Plug-Ins/VST3/uFx Audio/Impy.vst3"
+          ls -d "$app" "$vst3" "/Library/Audio/Plug-Ins/Components/Impy.component"
 
-          "$app/Contents/MacOS/High Striker" & pid=$!
+          "$app/Contents/MacOS/Impy" & pid=$!
           sleep 12; screencapture -x check/app.png || true
           kill -0 $pid || { echo "The app closed by itself"; exit 1; }
           kill $pid
 
           killall -9 AudioComponentRegistrar 2>/dev/null || true
-          auval -v aufx HiSt uFx1 > check/auval.txt 2>&1 || { tail -40 check/auval.txt; exit 1; }
+          auval -v aufx Impy uFx1 > check/auval.txt 2>&1 || { tail -40 check/auval.txt; exit 1; }
           tail -5 check/auval.txt
 
           curl -sSfL -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
