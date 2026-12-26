@@ -1,6 +1,7 @@
 #pragma once
 #include "dsp/StrikerDsp.h"
 #include <juce_audio_utils/juce_audio_utils.h>
+#include "bookends/Bookends.h"
 
 class ImpyProcessor : public juce::AudioProcessor
 {
@@ -31,6 +32,7 @@ public:
 
     std::atomic<float> swing { 0.0f };                       // highest swing since the picture last asked; 1 = out of voltage
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };   // the pedal's booster and Fetzer Valve, around the whole plugin
 
 private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();

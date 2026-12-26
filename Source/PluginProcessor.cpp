@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "bookends/BookendsStrip.h"
 
 juce::AudioProcessorValueTreeState::ParameterLayout ImpyProcessor::createLayout()
 {
@@ -25,7 +26,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout ImpyProcessor::createLayout(
 ImpyProcessor::ImpyProcessor()
     : AudioProcessor (BusesProperties().withInput ("Input", juce::AudioChannelSet::stereo(), true)
                                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "IMPY", createLayout())
+      apvts (*this, nullptr, "IMPY", umberfield::Bookends::with (createLayout()))
 {
     auto p = [this] (const char* id) { return apvts.getRawParameterValue (id); };
     pBoost = p ("boost"); pWire = p ("wire"); pPickup = p ("pickup"); pMatch = p ("match"); pIn = p ("input"); pOut = p ("output"); pBypass = p ("bypass");
@@ -47,6 +48,7 @@ striker::Params ImpyProcessor::params() const
 
 void ImpyProcessor::prepareToPlay (double rate, int block)
 {
+    bookends.prepare (rate);
     engine.prepare (rate, params()); dry.setSize (2, juce::jmax (1, block));
     wet.reset (rate, 0.01); wet.setCurrentAndTargetValue (pBypass->load() > 0.5f ? 0.0f : 1.0f);
     drive.reset (rate, 0.02); drive.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (pIn->load()));
@@ -55,6 +57,7 @@ void ImpyProcessor::prepareToPlay (double rate, int block)
 
 void ImpyProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer&)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int total = buffer.getNumSamples(), ins = getMainBusNumInputChannels(), chans = juce::jmin (2, ins, buffer.getNumChannels());
     if (total == 0 || chans == 0) return;
@@ -97,8 +100,9 @@ void ImpyProcessor::applyFactory (int i)
 void ImpyProcessor::getStateInformation (juce::MemoryBlock& d) { if (auto xml = apvts.copyState().createXml()) copyXmlToBinary (*xml, d); }
 void ImpyProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size)) if (xml->hasTagName (apvts.state.getType())) apvts.replaceState (juce::ValueTree::fromXml (*xml));
 }
 
-juce::AudioProcessorEditor* ImpyProcessor::createEditor() { return new ImpyEditor (*this); }
+juce::AudioProcessorEditor* ImpyProcessor::createEditor() { return umberfield::withBookends (new ImpyEditor (*this), apvts); }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new ImpyProcessor(); }
